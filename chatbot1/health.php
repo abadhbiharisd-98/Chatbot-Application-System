@@ -36,7 +36,7 @@ $status = array(
         'connected' => $connected,
         'host' => DB_SERVER,
         'port' => DB_PORT,
-        'name' => DB_NAME,
+        'name' => ($db->active_database !== '' ? $db->active_database : DB_NAME),
         'ssl_enabled' => DB_SSL,
         'ssl_cipher' => $ssl_cipher,
         'tables_count' => count($tables),

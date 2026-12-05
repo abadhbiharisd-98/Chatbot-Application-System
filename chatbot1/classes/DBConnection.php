@@ -2,6 +2,7 @@
 if (!defined('DB_SERVER')) {
     require_once(__DIR__ . '/../initialize.php');
 }
+require_once(__DIR__ . '/DBInitializer.php');
 
 class DBConnection {
     private $host;
@@ -13,7 +14,10 @@ class DBConnection {
     private $ssl_ca;
 
     public $conn;
+    public $active_database = '';
     public $last_error = '';
+
+    private static $schema_checked = false;
 
     public function __construct() {
         $this->host = defined('DB_SERVER') ? DB_SERVER : 'localhost';
@@ -54,8 +58,24 @@ class DBConnection {
         return $mysqli;
     }
 
+    private function ensure_isolated_chatbot_db($mysqli) {
+        // If connected to shared Aiven 'defaultdb' and it lacks chatbot tables (e.g. contains other apps' tables),
+        // automatically create and use a dedicated 'chatbot_db' database so defaultdb is never overwritten.
+        if (strtolower($this->database) === 'defaultdb') {
+            $chk_q = @$mysqli->query("SHOW TABLES LIKE 'questions'");
+            $has_questions = ($chk_q && $chk_q instanceof mysqli_result && $chk_q->num_rows > 0);
+            if (!$has_questions) {
+                $target_db = 'chatbot_db';
+                if (@$mysqli->query("CREATE DATABASE IF NOT EXISTS `{$target_db}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci")) {
+                    if (@$mysqli->select_db($target_db)) {
+                        $this->database = $target_db;
+                    }
+                }
+            }
+        }
+    }
+
     private function connect() {
-        // Prevent PHP 8.1+ uncaught mysqli_sql_exception crashes on empty/missing tables or offline DB
         mysqli_report(MYSQLI_REPORT_OFF);
 
         try {
@@ -87,7 +107,12 @@ class DBConnection {
                         if (@$mysqli2->select_db($this->database)) {
                             $mysqli2->set_charset('utf8mb4');
                             $this->conn = $mysqli2;
+                            $this->active_database = $this->database;
                             $this->last_error = '';
+                            if (!self::$schema_checked) {
+                                self::$schema_checked = true;
+                                DBInitializer::ensure_schema_seeded($this->conn);
+                            }
                             return;
                         }
                     }
@@ -105,7 +130,14 @@ class DBConnection {
             }
 
             $mysqli->set_charset('utf8mb4');
+            $this->ensure_isolated_chatbot_db($mysqli);
             $this->conn = $mysqli;
+            $this->active_database = $this->database;
+
+            if (!self::$schema_checked) {
+                self::$schema_checked = true;
+                DBInitializer::ensure_schema_seeded($this->conn);
+            }
         } catch (Throwable $e) {
             $this->last_error = $e->getMessage();
             $this->conn = null;
