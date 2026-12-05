@@ -40,30 +40,30 @@
 	             <textarea name="no_result" id="" cols="30" rows="2" class="form-control"><?php echo  $_settings->info('no_result') ?></textarea>
 			</div>
 			<div class="form-group">
-				<label for="" class="control-label">System Logo</label>
+				<label for="customFile1" class="control-label">System Logo</label>
 				<div class="custom-file">
-	              <input type="file" class="custom-file-input rounded-circle" id="customFile" name="img" onchange="displayImg(this,$(this))">
-	              <label class="custom-file-label" for="customFile">Choose file</label>
+	              <input type="file" class="custom-file-input rounded-circle" id="customFile1" name="img" onchange="displayImg(this,$(this))">
+	              <label class="custom-file-label" for="customFile1">Choose file</label>
 	            </div>
 			</div>
 			<div class="form-group d-flex justify-content-center">
 				<img src="<?php echo validate_image($_settings->info('logo')) ?>" alt="" id="cimg" class="img-fluid img-thumbnail">
 			</div>
 			<div class="form-group">
-				<label for="" class="control-label">Bot Avatar</label>
+				<label for="customFile2" class="control-label">Bot Avatar</label>
 				<div class="custom-file">
-	              <input type="file" class="custom-file-input rounded-circle" id="customFile" name="bot_avatar" onchange="displayImg2(this,$(this))">
-	              <label class="custom-file-label" for="customFile">Choose file</label>
+	              <input type="file" class="custom-file-input rounded-circle" id="customFile2" name="bot_avatar" onchange="displayImg2(this,$(this))">
+	              <label class="custom-file-label" for="customFile2">Choose file</label>
 	            </div>
 			</div>
 			<div class="form-group d-flex justify-content-center">
 				<img src="<?php echo validate_image($_settings->info('bot_avatar')) ?>" alt="" id="cimg2" class="img-fluid img-thumbnail">
 			</div>
 			<div class="form-group">
-				<label for="" class="control-label">User Avatar</label>
+				<label for="customFile3" class="control-label">User Avatar</label>
 				<div class="custom-file">
-	              <input type="file" class="custom-file-input rounded-circle" id="customFile" name="user_avatar" onchange="displayImg3(this,$(this))">
-	              <label class="custom-file-label" for="customFile">Choose file</label>
+	              <input type="file" class="custom-file-input rounded-circle" id="customFile3" name="user_avatar" onchange="displayImg3(this,$(this))">
+	              <label class="custom-file-label" for="customFile3">Choose file</label>
 	            </div>
 			</div>
 			<div class="form-group d-flex justify-content-center">

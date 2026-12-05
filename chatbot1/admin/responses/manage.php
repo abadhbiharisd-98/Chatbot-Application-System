@@ -50,8 +50,8 @@ if(isset($_GET['id']) && !empty($_GET['id']) && ($conn instanceof mysqli)){
 				if(isset($_GET['q']) && !empty($_GET['q'])){
 				?>	
 					<span class="badge badge-primary q-item m-2 pl-2">
-						<span style='font-size:12px'><?php echo $_GET['q'] ?><input type='hidden' name='question[]' value='<?php echo $_GET['q'] ?>'></span>
-						<span class='p-2'><a href='javascript:void(0)' onclick="$(this).closest('.q-item').remove();" class='text-white'><i class='fa fa-times'></i></a></span></span>
+						<span style='font-size:12px'><?php echo htmlspecialchars($_GET['q']) ?><input type='hidden' name='question[]' value='<?php echo htmlspecialchars($_GET['q'], ENT_QUOTES) ?>'></span>
+						<span class='p-2'><a href='javascript:void(0)' onclick="$(this).closest('.q-item').remove();" class='text-white'><i class='fa fa-times'></i></a></span>
 					</span>
 				<script>
 					$(document).ready(function(){
@@ -83,8 +83,11 @@ if(isset($_GET['id']) && !empty($_GET['id']) && ($conn instanceof mysqli)){
 			if(question == '' || question == null)
 				return false;
 			var span = $('<span class="badge badge-primary q-item m-2 pl-2"></span>')
-			span.append("<span style='font-size:12px'>"+question+"<input type='hidden' name='question[]' value='"+question+"'></span>")
-			span.append("<span class='p-2'><a href='javascript:void(0)' onclick=\"$(this).closest('.q-item').remove();\" class='text-white'><i class='fa fa-times'></i></a></span></span>")
+			var inner = $("<span style='font-size:12px'></span>").text(question)
+			var hiddenInput = $("<input type='hidden' name='question[]'>").val(question)
+			inner.append(hiddenInput)
+			span.append(inner)
+			span.append("<span class='p-2'><a href='javascript:void(0)' onclick=\"$(this).closest('.q-item').remove();\" class='text-white'><i class='fa fa-times'></i></a></span>")
 			span.appendTo('#question-holder');
 			 $('#question').val('')
 			 $('#question').removeClass("border-danger")

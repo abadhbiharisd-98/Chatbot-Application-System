@@ -1,3 +1,25 @@
+/* ==========================================================================
+   Modern Indigo-Slate & Cyan Theme — ChatBot Application System
+   ========================================================================== */
+:root {
+    --cb-primary: #4f46e5;
+    --cb-primary-dark: #3730a3;
+    --cb-accent: #06b6d4;
+    --cb-gradient: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+    --cb-sidebar-bg: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+    --cb-surface: #ffffff;
+    --cb-canvas: #f1f5f9;
+    --cb-border: #e2e8f0;
+    --cb-text: #0f172a;
+    --cb-muted: #64748b;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--cb-text);
+}
+
+/* ---------------- Existing Utility & Modal Classes ---------------- */
 .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -5,7 +27,7 @@
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     font-size: smaller;
-    color: #000000cf;
+    color: #334155;
     font-style: italic;
 }
 .truncate-1 {
@@ -14,32 +36,26 @@
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
-    color: #000000cf;
+    color: #334155;
 }
- .modal-dialog.large {
+.modal-dialog.large {
     width: 80% !important;
     max-width: unset;
-  }
-  .modal-dialog.mid-large {
+}
+.modal-dialog.mid-large {
     width: 50% !important;
     max-width: unset;
-  }
-  @media (max-width:720px){
-     
-    .modal-dialog.large {
+}
+@media (max-width: 720px) {
+    .modal-dialog.large,
+    .modal-dialog.mid-large {
         width: 100% !important;
         max-width: unset;
-      }
-      .modal-dialog.mid-large {
-        width: 100% !important;
-        max-width: unset;
-      }  
-  
-  }
-  #viewer_modal .btn-close {
+    }
+}
+#viewer_modal .btn-close {
     position: absolute;
     z-index: 999999;
-    /*right: -4.5em;*/
     background: unset;
     color: white;
     border: unset;
@@ -47,23 +63,337 @@
     top: 0;
 }
 #viewer_modal .modal-dialog {
-        width: 80%;
+    width: 80%;
     max-width: unset;
     height: calc(90%);
     max-height: unset;
 }
-  #viewer_modal .modal-content {
-       background: black;
+#viewer_modal .modal-content {
+    background: black;
     border: unset;
     height: calc(100%);
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-  #viewer_modal img,#viewer_modal video{
+}
+#viewer_modal img,
+#viewer_modal video {
     max-height: calc(100%);
     max-width: calc(100%);
-  }
-  table.dataTable th, table.dataTable td {
-    padding: 5px !important;
+}
+table.dataTable th,
+table.dataTable td {
+    padding: 10px 12px !important;
+    vertical-align: middle !important;
+}
+
+/* ---------------- Login Page Modern Background & Glass Card ---------------- */
+body.login-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.30) 0%, transparent 45%),
+        linear-gradient(135deg, #0b1120 0%, #1e1b4b 50%, #0f172a 100%);
+    background-attachment: fixed;
+}
+body.login-page .login-box {
+    width: 410px;
+    max-width: 94vw;
+}
+body.login-page .card {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.97);
+}
+body.login-page .card-outline.card-primary {
+    border-top: 0;
+}
+body.login-page .card-header {
+    background: var(--cb-gradient);
+    color: #ffffff;
+    border-bottom: 0;
+    padding: 28px 24px 22px;
+}
+body.login-page .card-header a,
+body.login-page .card-header .h1 {
+    color: #ffffff !important;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.login-brand-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+body.login-page .card-body {
+    padding: 28px 28px 26px;
+}
+body.login-page .login-box-msg {
+    color: var(--cb-muted);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+body.login-page .form-control {
+    height: 44px;
+    border-radius: 10px 0 0 10px;
+    border-color: var(--cb-border);
+    padding-left: 14px;
+}
+body.login-page .form-control:focus {
+    border-color: var(--cb-primary);
+    box-shadow: none;
+}
+body.login-page .input-group-text {
+    border-radius: 0 10px 10px 0;
+    border-color: var(--cb-border);
+    background: #f8fafc;
+    color: var(--cb-primary);
+}
+body.login-page .btn-primary {
+    background: var(--cb-gradient);
+    border: none;
+    border-radius: 10px;
+    height: 42px;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+body.login-page .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.4);
+}
+.login-portal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cb-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.login-portal-link:hover {
+    color: var(--cb-primary-dark);
+    text-decoration: none;
+}
+
+/* ---------------- Admin Dashboard, Sidebar & Top Navbar ---------------- */
+body.sidebar-mini .content-wrapper {
+    background:
+        radial-gradient(circle at top right, rgba(99, 102, 241, 0.06), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.06), transparent 40%),
+        var(--cb-canvas);
+}
+body.sidebar-mini .main-header.navbar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cb-border);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+.main-sidebar.cb-sidebar {
+    background: var(--cb-sidebar-bg) !important;
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.18);
+}
+.main-sidebar.cb-sidebar .brand-link {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 0.85rem 0.9rem;
+}
+.main-sidebar.cb-sidebar .brand-text {
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+    color: #f8fafc !important;
+}
+.main-sidebar.cb-sidebar .nav-sidebar .nav-link {
+    border-radius: 10px;
+    margin-bottom: 4px;
+    padding: 10px 14px;
+    color: rgba(226, 232, 240, 0.88) !important;
+    transition: all 0.18s ease;
+}
+.main-sidebar.cb-sidebar .nav-sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff !important;
+    transform: translateX(2px);
+}
+.main-sidebar.cb-sidebar .nav-sidebar .nav-link.active {
+    background: var(--cb-gradient) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+    font-weight: 600;
+}
+
+/* Cards, Buttons, Tables */
+.card {
+    border: 1px solid var(--cb-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+}
+.card-outline.card-primary {
+    border-top: 3px solid var(--cb-primary);
+}
+.card-outline.card-info,
+.card-info:not(.card-outline) > .card-header {
+    border-top-color: var(--cb-primary);
+}
+.card-info:not(.card-outline) > .card-header {
+    background: var(--cb-gradient) !important;
+    color: #ffffff;
+}
+.btn-info,
+.btn-primary {
+    background: var(--cb-gradient);
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.2);
+}
+.btn-info:hover,
+.btn-primary:hover {
+    opacity: 0.94;
+    box-shadow: 0 5px 14px rgba(79, 70, 229, 0.3);
+}
+.badge-info {
+    background: var(--cb-gradient);
+    color: #ffffff;
+}
+.main-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--cb-border);
+    color: var(--cb-muted);
+}
+
+/* Dashboard Stat Cards */
+.cb-stat-card {
+    border-radius: 14px;
+    border: 1px solid var(--cb-border);
+    background: #ffffff;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    margin-bottom: 1rem;
+}
+.cb-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+.cb-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: #ffffff;
+}
+.cb-stat-indigo { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+.cb-stat-cyan   { background: linear-gradient(135deg, #0891b2, #06b6d4); }
+.cb-stat-emerald{ background: linear-gradient(135deg, #059669, #10b981); }
+.cb-stat-amber  { background: linear-gradient(135deg, #d97706, #f59e0b); }
+
+/* ---------------- Public ChatBot Portal ---------------- */
+body.layout-top-nav .main-header.navbar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cb-border);
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+}
+body.layout-top-nav .content-wrapper {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(6, 182, 212, 0.14) 0%, transparent 42%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+#chat_convo {
+    border: 1px solid rgba(99, 102, 241, 0.18);
+    border-radius: 18px;
+    box-shadow: 0 20px 45px -15px rgba(30, 27, 75, 0.18);
+    overflow: hidden;
+    max-height: 74vh !important;
+}
+#chat_convo .card-header {
+    background: var(--cb-gradient);
+    color: #ffffff;
+    border-bottom: 0;
+    padding: 16px 20px;
+}
+#chat_convo .card-header .card-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+#chat_convo .card-header .btn-tool {
+    color: rgba(255, 255, 255, 0.9);
+}
+#chat_convo .card-body {
+    background: #f8fafc;
+    padding: 20px;
+}
+#chat_convo .direct-chat-text {
+    border-radius: 14px;
+    padding: 10px 15px;
+    background: #ffffff;
+    border: 1px solid var(--cb-border);
+    color: var(--cb-text);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+#chat_convo .direct-chat-msg.right .direct-chat-text {
+    background: var(--cb-gradient);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+#chat_convo .direct-chat-msg.right .direct-chat-text::after,
+#chat_convo .direct-chat-msg.right .direct-chat-text::before {
+    border-left-color: #06b6d4;
+}
+#chat_convo .card-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--cb-border);
+    padding: 14px 18px;
+}
+.cb-quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.cb-chip {
+    border: 1px solid #c7d2fe;
+    background: #eef2ff;
+    color: #4338ca;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.cb-chip:hover {
+    background: var(--cb-primary);
+    color: #ffffff;
+    border-color: var(--cb-primary);
+}
+.cb-online-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #34d399;
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.3);
 }

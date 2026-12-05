@@ -7,13 +7,16 @@
     start_loader()
   </script>
 <div class="login-box">
-  <!-- /.login-logo -->
   <div class="card card-outline card-primary">
     <div class="card-header text-center">
-      <a href="<?php echo base_url ?>admin/login.php" class="h1"><b>Login</b></a>
+      <div class="login-brand-icon">
+        <i class="fas fa-robot"></i>
+      </div>
+      <a href="<?php echo base_url ?>admin/login.php" class="h1 d-block mb-1"><b><?php echo htmlspecialchars($_settings->info('short_name') ?: 'ChatBot'); ?></b> Admin</a>
+      <small class="d-block" style="opacity: 0.85;">Control Panel &amp; Knowledge Base</small>
     </div>
     <div class="card-body">
-      <p class="login-box-msg">Sign in to start your session</p>
+      <p class="login-box-msg">Sign in to manage responses &amp; analytics</p>
       <?php
         $db_ready = ($conn instanceof mysqli);
         $users_ready = false;
@@ -41,51 +44,42 @@
 
       <form id="login-frm" action="" method="post">
         <div class="input-group mb-3">
-          <input type="text" class="form-control" name="username" placeholder="Username">
+          <input type="text" class="form-control" name="username" placeholder="Username" required autofocus>
           <div class="input-group-append">
             <div class="input-group-text">
               <span class="fas fa-user"></span>
             </div>
           </div>
         </div>
-        <div class="input-group mb-3">
-          <input type="password" class="form-control" name="password" placeholder="Password">
+        <div class="input-group mb-4">
+          <input type="password" class="form-control" name="password" placeholder="Password" required>
           <div class="input-group-append">
             <div class="input-group-text">
               <span class="fas fa-lock"></span>
             </div>
           </div>
         </div>
-        <div class="row">
-          <div class="col-8">
-            <a href="<?php echo base_url ?>index.php?page=portal">Go to Website</a>
+        <div class="row align-items-center">
+          <div class="col-7">
+            <a href="<?php echo base_url ?>index.php?page=portal" class="login-portal-link">
+              <i class="fas fa-comments"></i> Open ChatBot
+            </a>
           </div>
-          <!-- /.col -->
-          <div class="col-4">
+          <div class="col-5">
             <button type="submit" class="btn btn-primary btn-block">Sign In</button>
           </div>
-          <!-- /.col -->
         </div>
       </form>
-      <!-- /.social-auth-links -->
-
-      <!-- <p class="mb-1">
-        <a href="forgot-password.html">I forgot my password</a>
-      </p> -->
-      
     </div>
-    <!-- /.card-body -->
   </div>
-  <!-- /.card -->
 </div>
-<!-- /.login-box -->
 
 <!-- jQuery -->
-<script src="plugins/jquery/jquery.min.js"></script>
+<script src="<?php echo base_url ?>plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
-<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="<?php echo base_url ?>plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <!-- AdminLTE App -->
-<script src="dist/js/adminlte.min.js"></script>
+<script src="<?php echo base_url ?>dist/js/adminlte.min.js"></script>
 
 <script>
   $(document).ready(function(){

@@ -4,9 +4,9 @@
   }
 </style>
 <!-- Main Sidebar Container -->
-      <aside class="main-sidebar sidebar-dark-primary elevation-4 bg-info text-white">
+      <aside class="main-sidebar sidebar-dark-primary elevation-4 cb-sidebar text-white">
         <!-- Brand Logo -->
-        <a href="<?php echo base_url ?>admin/index.php" class="brand-link bg-info text-sm">
+        <a href="<?php echo base_url ?>admin/index.php" class="brand-link text-sm">
         <img src="<?php echo validate_image($_settings->info('logo'))?>" alt="Store Logo" class="brand-image img-circle elevation-3" style="opacity: .8;width: 2.5rem;height: 2.5rem;max-height: unset">
         <span class="brand-text font-weight-light"><?php echo $_settings->info('short_name') ?></span>
         </a>
@@ -56,6 +56,14 @@
                         <i class="nav-icon fas fa-question-circle"></i>
                         <p>
                           Unanswered List
+                        </p>
+                      </a>
+                    </li>
+                    <li class="nav-item dropdown mt-2 pt-2" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                      <a href="<?php echo base_url ?>index.php?page=portal" target="_blank" class="nav-link">
+                        <i class="nav-icon fas fa-external-link-alt"></i>
+                        <p>
+                          Live ChatBot Portal
                         </p>
                       </a>
                     </li>
