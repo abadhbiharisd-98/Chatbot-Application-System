@@ -16,6 +16,9 @@ if($conn instanceof mysqli){
 </script>
 <?php endif;?>
 <div class="card card-outline card-primary">
+	<div class="card-header">
+		<h3 class="card-title"><i class="fas fa-user-cog mr-2"></i>My Account Settings</h3>
+	</div>
 	<div class="card-body">
 		<div class="container-fluid">
 			<div id="msg"></div>
@@ -73,6 +76,7 @@ if($conn instanceof mysqli){
 	        var reader = new FileReader();
 	        reader.onload = function (e) {
 	        	$('#cimg').attr('src', e.target.result);
+	        	_this.siblings('.custom-file-label').html(input.files[0].name);
 	        }
 
 	        reader.readAsDataURL(input.files[0]);

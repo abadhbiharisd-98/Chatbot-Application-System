@@ -20,7 +20,7 @@ if(isset($_GET['id']) && !empty($_GET['id']) && ($conn instanceof mysqli)){
 ?>
 <div class="card card-outline card-info">
 	<div class="card-header">
-		<h3 class="card-title"><?php echo isset($_GET['id']) ? "Update ": "Create New " ?>Question Response</h3>
+		<h3 class="card-title"><i class="fas fa-edit mr-2"></i><?php echo isset($_GET['id']) ? "Update ": "Create New " ?>Question Response</h3>
 	</div>
 	<div class="card-body">
 		<form action="" id="response-form">

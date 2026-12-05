@@ -5,13 +5,13 @@
 <?php endif;?>
 <div class="card card-outline card-primary">
 	<div class="card-header">
-		<h3 class="card-title">List of Questions Responses</h3>
+		<h3 class="card-title"><i class="fas fa-comment-dots mr-2"></i>List of Questions &amp; Responses</h3>
 		<div class="card-tools">
-			<a href="?page=responses/manage" class="btn btn-flat btn-info"><span class="fas fa-plus"></span>  Create New</a>
+			<a href="?page=responses/manage" class="btn btn-flat btn-info btn-sm px-3"><span class="fas fa-plus mr-1"></span> Create New</a>
 		</div>
 	</div>
 	<div class="card-body">
-		<div class="container-fluid">
+		<div class="container-fluid table-responsive">
 			<table class="table table-bordered table-stripped">
 				<colgroup>
 					<col width="5%">

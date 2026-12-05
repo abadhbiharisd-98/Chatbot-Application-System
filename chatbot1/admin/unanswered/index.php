@@ -5,10 +5,10 @@
 <?php endif;?>
 <div class="card card-outline card-primary">
 	<div class="card-header">
-		<h3 class="card-title">List of Unanswered Questions</h3>
+		<h3 class="card-title"><i class="fas fa-question-circle mr-2"></i>List of Unanswered Questions</h3>
 	</div>
 	<div class="card-body">
-		<div class="container-fluid">
+		<div class="container-fluid table-responsive">
 			<table class="table table-bordered table-stripped">
 				<colgroup>
 					<col width="15%">
@@ -34,7 +34,7 @@
 						<tr>
 							<td class="text-center"><?php echo $i++; ?></td>
 							<td><?php echo $row['question'] ?></td>
-							<td class="text-center"><?php echo number_format($row['no_asks']) ?></td>
+							<td class="text-center"><span class="badge badge-pill badge-info px-3 py-1"><?php echo number_format($row['no_asks']) ?></span></td>
 							<td align="center">
 								 <button type="button" class="btn btn-flat btn-info dropdown-toggle dropdown-icon" data-toggle="dropdown">
 				                  		Action
