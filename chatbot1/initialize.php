@@ -67,18 +67,27 @@ if (!defined('base_url')) {
 if (!defined('base_app')) define('base_app', str_replace('\\', '/', __DIR__) . '/');
 if (!defined('dev_data')) define('dev_data', $dev_data);
 
-// Support Aiven Service URI (mysql://user:pass@host:port/db?ssl-mode=REQUIRED) if provided
-$raw_db_server = trim((string) env_val('DB_SERVER', ''));
+// Support Aiven Service URI (mysql://user:pass@host:port/db?ssl-mode=REQUIRED) and common env var aliases
+if (!function_exists('env_any')) {
+    function env_any($keys, $default = '') {
+        foreach ($keys as $k) {
+            $v = trim((string) env_val($k, ''));
+            if ($v !== '') {
+                return $v;
+            }
+        }
+        return $default;
+    }
+}
+
+$raw_db_server = env_any(array('DB_SERVER', 'DB_HOST', 'MYSQL_HOST', 'AIVEN_HOST'), '');
 $raw_db_uri = '';
 if (stripos($raw_db_server, 'mysql://') === 0) {
     $raw_db_uri = $raw_db_server;
 } else {
-    foreach (array('DATABASE_URL', 'MYSQL_URL', 'AIVEN_MYSQL_URI') as $uri_key) {
-        $candidate = trim((string) env_val($uri_key, ''));
-        if ($candidate !== '' && stripos($candidate, 'mysql://') === 0) {
-            $raw_db_uri = $candidate;
-            break;
-        }
+    $raw_db_uri = env_any(array('DATABASE_URL', 'MYSQL_URL', 'AIVEN_MYSQL_URI', 'DB_URI'), '');
+    if ($raw_db_uri !== '' && stripos($raw_db_uri, 'mysql://') !== 0) {
+        $raw_db_uri = '';
     }
 }
 
@@ -107,10 +116,10 @@ if ($raw_db_uri !== '') {
 }
 
 $final_host = ($raw_db_server !== '' && stripos($raw_db_server, 'mysql://') !== 0) ? $raw_db_server : $parsed_host;
-$final_port = (int) env_val('DB_PORT', (string) $parsed_port);
-$final_user = env_val('DB_USERNAME', $parsed_user);
-$final_pass = env_val('DB_PASSWORD', $parsed_pass);
-$final_name = env_val('DB_NAME', $parsed_name);
+$final_port = (int) env_any(array('DB_PORT', 'MYSQL_PORT', 'AIVEN_PORT'), (string) $parsed_port);
+$final_user = env_any(array('DB_USERNAME', 'DB_USER', 'MYSQL_USER', 'AIVEN_USER'), $parsed_user);
+$final_pass = env_any(array('DB_PASSWORD', 'DB_PASS', 'MYSQL_PASSWORD', 'AIVEN_PASSWORD'), $parsed_pass);
+$final_name = env_any(array('DB_NAME', 'DB_DATABASE', 'MYSQL_DATABASE', 'AIVEN_DB'), $parsed_name);
 
 if (!defined('DB_SERVER')) define('DB_SERVER', $final_host);
 if (!defined('DB_PORT')) define('DB_PORT', $final_port > 0 ? $final_port : 3306);

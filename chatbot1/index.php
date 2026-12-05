@@ -1,6 +1,12 @@
+<?php
+require_once('config.php');
+if (!isset($_GET['page']) && !isset($_SESSION['userdata'])) {
+    header('Location: ' . base_url . 'admin/login.php');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en" class="" style="height: auto;">
-<?php require_once('config.php'); ?>
  <?php require_once('inc/header.php') ?>
   <body class="hold-transition layout-top-nav" >
     <div class="wrapper">

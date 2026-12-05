@@ -2,7 +2,7 @@
 ob_start();
 ini_set('date.timezone', 'Asia/Manila');
 date_default_timezone_set('Asia/Manila');
-if (session_status() === PHP_SESSION_NONE) {
+if (!headers_sent() && session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 

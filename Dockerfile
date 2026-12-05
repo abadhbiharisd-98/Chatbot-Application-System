@@ -13,6 +13,9 @@ RUN apt-get update && apt-get install -y \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
+# Configure PHP production output buffering and clean error logging
+RUN printf "output_buffering = 4096\ndisplay_errors = Off\nlog_errors = On\n" > /usr/local/etc/php/conf.d/render.ini
+
 # Set working directory
 WORKDIR /var/www/html
 
