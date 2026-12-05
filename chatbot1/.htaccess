@@ -1,0 +1,30 @@
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+</IfModule>
+
+<IfModule mod_dir.c>
+    DirectoryIndex index.php index.html
+    DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Smart port-stripping trailing slash rules for Render reverse proxy (strip internal :10000 port)
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_URI} !/$
+    RewriteCond %{HTTP_HOST} ^(.+?)(?::10000)?$
+    RewriteCond %{HTTP:X-Forwarded-Proto} ^https$ [NC]
+    RewriteRule ^(.+?)/?$ https://%1/$1/ [R=301,L]
+
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_URI} !/$
+    RewriteCond %{HTTP_HOST} ^(.+?)(?::10000)?$
+    RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+    RewriteRule ^(.+?)/?$ http://%1/$1/ [R=301,L]
+
+    # Route virtual pages cleanly to index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)$ index.php?page=$1 [QSA,L]
+</IfModule>
