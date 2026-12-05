@@ -20,8 +20,20 @@ class Login extends DBConnection {
 
     public function login() {
         if (!($this->conn instanceof mysqli)) {
-            return json_encode(array('status' => 'error', 'msg' => 'Database connection failed. Please run db_setup.php first.'));
+            $detail = !empty($this->last_error) ? $this->last_error : 'Unable to reach MySQL server.';
+            return json_encode(array(
+                'status' => 'error',
+                'msg' => 'Database connection failed: ' . $detail . ' (Host: ' . DB_SERVER . ':' . DB_PORT . ', DB: ' . DB_NAME . '). Please configure Render Env Vars & run db_setup.php.'
+            ));
         }
+        $tbl_chk = @$this->conn->query("SHOW TABLES LIKE 'users'");
+        if (!$tbl_chk || !($tbl_chk instanceof mysqli_result) || $tbl_chk->num_rows === 0) {
+            return json_encode(array(
+                'status' => 'error',
+                'msg' => 'Database is connected, but tables are not imported yet. Please run db_setup.php first.'
+            ));
+        }
+
         $username = isset($_POST['username']) ? $this->conn->real_escape_string(trim((string) $_POST['username'])) : '';
         $password = isset($_POST['password']) ? (string) $_POST['password'] : '';
         $pass_md5 = md5($password);

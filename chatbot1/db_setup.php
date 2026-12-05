@@ -241,6 +241,13 @@ $all_tables_ok = $is_connected && count(array_filter($table_status, function ($t
             </span>
         </div>
         <div class="card-body">
+            <?php if (DB_SERVER === 'localhost' && !$is_connected): ?>
+                <div class="alert alert-warning">
+                    <h5><i class="icon fas fa-cog"></i> Render Environment Variables Not Configured Yet</h5>
+                    <code>DB_SERVER</code> is currently defaulting to <code>localhost</code>. In Render Dashboard &rarr; <strong>Environment</strong>, set:
+                    <code>DB_SERVER</code>, <code>DB_PORT</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code>, <code>DB_NAME</code>, and <code>DB_SSL=true</code>, then redeploy.
+                </div>
+            <?php endif; ?>
 
             <?php if ($import_done && empty($import_errors)): ?>
                 <div class="alert alert-success">

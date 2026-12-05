@@ -14,6 +14,30 @@
     </div>
     <div class="card-body">
       <p class="login-box-msg">Sign in to start your session</p>
+      <?php
+        $db_ready = ($conn instanceof mysqli);
+        $users_ready = false;
+        if ($db_ready) {
+            $u_chk = @$conn->query("SHOW TABLES LIKE 'users'");
+            $users_ready = ($u_chk && $u_chk instanceof mysqli_result && $u_chk->num_rows > 0);
+        }
+      ?>
+      <?php if (!$db_ready): ?>
+        <div class="alert alert-danger small">
+          <strong><i class="fas fa-exclamation-triangle"></i> Database Not Connected:</strong><br>
+          <?php echo htmlspecialchars($db->last_error ?: 'Connection failed'); ?>
+          <div class="mt-1">Host: <code><?php echo htmlspecialchars(DB_SERVER . ':' . DB_PORT); ?></code> | DB: <code><?php echo htmlspecialchars(DB_NAME); ?></code></div>
+          <?php if (DB_SERVER === 'localhost'): ?>
+            <div class="mt-1">Tip: Set <code>DB_SERVER</code>, <code>DB_PORT</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code>, <code>DB_NAME</code>, <code>DB_SSL=true</code> in Render Environment Variables.</div>
+          <?php endif; ?>
+          <a href="<?php echo base_url ?>db_setup.php" class="btn btn-sm btn-light text-dark mt-2">Open DB Setup &amp; Health Check</a>
+        </div>
+      <?php elseif (!$users_ready): ?>
+        <div class="alert alert-warning small">
+          <strong><i class="fas fa-database"></i> Database Empty:</strong> Tables are not imported yet.<br>
+          <a href="<?php echo base_url ?>db_setup.php" class="btn btn-sm btn-dark mt-2">Run 1-Click DB Installer (db_setup.php)</a>
+        </div>
+      <?php endif; ?>
 
       <form id="login-frm" action="" method="post">
         <div class="input-group mb-3">

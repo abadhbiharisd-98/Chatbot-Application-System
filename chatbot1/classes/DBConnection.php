@@ -33,28 +33,38 @@ class DBConnection {
         }
     }
 
+    private function init_mysqli_instance(&$flags) {
+        $mysqli = mysqli_init();
+        if (!$mysqli) {
+            return null;
+        }
+        $mysqli->options(MYSQLI_OPT_CONNECT_TIMEOUT, 10);
+        $flags = 0;
+        if ($this->use_ssl) {
+            $ca_file = ($this->ssl_ca !== '' && is_file($this->ssl_ca)) ? $this->ssl_ca : NULL;
+            if ($ca_file === NULL && defined('MYSQLI_OPT_SSL_VERIFY_SERVER_CERT')) {
+                $mysqli->options(MYSQLI_OPT_SSL_VERIFY_SERVER_CERT, false);
+            }
+            $mysqli->ssl_set(NULL, NULL, $ca_file, NULL, NULL);
+            $flags = MYSQLI_CLIENT_SSL;
+            if ($ca_file === NULL && defined('MYSQLI_CLIENT_SSL_DONT_VERIFY_SERVER_CERT')) {
+                $flags |= MYSQLI_CLIENT_SSL_DONT_VERIFY_SERVER_CERT;
+            }
+        }
+        return $mysqli;
+    }
+
     private function connect() {
         // Prevent PHP 8.1+ uncaught mysqli_sql_exception crashes on empty/missing tables or offline DB
         mysqli_report(MYSQLI_REPORT_OFF);
 
         try {
-            $mysqli = mysqli_init();
+            $flags = 0;
+            $mysqli = $this->init_mysqli_instance($flags);
             if (!$mysqli) {
                 $this->last_error = 'mysqli_init() failed.';
                 $this->conn = null;
                 return;
-            }
-
-            $mysqli->options(MYSQLI_OPT_CONNECT_TIMEOUT, 10);
-
-            $flags = 0;
-            if ($this->use_ssl) {
-                $ca_file = ($this->ssl_ca !== '' && is_file($this->ssl_ca)) ? $this->ssl_ca : NULL;
-                if ($ca_file === NULL && defined('MYSQLI_OPT_SSL_VERIFY_SERVER_CERT')) {
-                    $mysqli->options(MYSQLI_OPT_SSL_VERIFY_SERVER_CERT, false);
-                }
-                $mysqli->ssl_set(NULL, NULL, $ca_file, NULL, NULL);
-                $flags = MYSQLI_CLIENT_SSL;
             }
 
             $connected = @$mysqli->real_connect(
@@ -66,6 +76,27 @@ class DBConnection {
                 NULL,
                 $flags
             );
+
+            // If target database doesn't exist yet (errno 1049), connect without DB and auto-create it
+            if ((!$connected || $mysqli->connect_errno) && (int) $mysqli->connect_errno === 1049 && $this->database !== '') {
+                $flags2 = 0;
+                $mysqli2 = $this->init_mysqli_instance($flags2);
+                if ($mysqli2 && @$mysqli2->real_connect($this->host, $this->username, $this->password, '', $this->port, NULL, $flags2)) {
+                    $safe_db = str_replace('`', '``', $this->database);
+                    if (@$mysqli2->query("CREATE DATABASE IF NOT EXISTS `{$safe_db}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci")) {
+                        if (@$mysqli2->select_db($this->database)) {
+                            $mysqli2->set_charset('utf8mb4');
+                            $this->conn = $mysqli2;
+                            $this->last_error = '';
+                            return;
+                        }
+                    }
+                    $this->last_error = $mysqli2->error ?: 'Database does not exist and could not be created.';
+                    @$mysqli2->close();
+                    $this->conn = null;
+                    return;
+                }
+            }
 
             if (!$connected || $mysqli->connect_errno) {
                 $this->last_error = $mysqli->connect_error ?: 'Cannot connect to database server.';

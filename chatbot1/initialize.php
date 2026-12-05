@@ -40,7 +40,6 @@ if (!defined('base_url')) {
         $host = !empty($_SERVER['HTTP_X_FORWARDED_HOST'])
             ? $_SERVER['HTTP_X_FORWARDED_HOST']
             : (!empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost');
-        // Strip internal Render/reverse-proxy port (e.g. :10000) when behind proxy
         if (strpos($host, ',') !== false) {
             $parts = explode(',', $host);
             $host = trim($parts[0]);
@@ -68,14 +67,61 @@ if (!defined('base_url')) {
 if (!defined('base_app')) define('base_app', str_replace('\\', '/', __DIR__) . '/');
 if (!defined('dev_data')) define('dev_data', $dev_data);
 
-if (!defined('DB_SERVER')) define('DB_SERVER', env_val('DB_SERVER', 'localhost'));
-if (!defined('DB_PORT')) define('DB_PORT', (int) env_val('DB_PORT', '3306'));
-if (!defined('DB_USERNAME')) define('DB_USERNAME', env_val('DB_USERNAME', 'root'));
-if (!defined('DB_PASSWORD')) define('DB_PASSWORD', env_val('DB_PASSWORD', ''));
-if (!defined('DB_NAME')) define('DB_NAME', env_val('DB_NAME', 'chatbot_db'));
+// Support Aiven Service URI (mysql://user:pass@host:port/db?ssl-mode=REQUIRED) if provided
+$raw_db_server = trim((string) env_val('DB_SERVER', ''));
+$raw_db_uri = '';
+if (stripos($raw_db_server, 'mysql://') === 0) {
+    $raw_db_uri = $raw_db_server;
+} else {
+    foreach (array('DATABASE_URL', 'MYSQL_URL', 'AIVEN_MYSQL_URI') as $uri_key) {
+        $candidate = trim((string) env_val($uri_key, ''));
+        if ($candidate !== '' && stripos($candidate, 'mysql://') === 0) {
+            $raw_db_uri = $candidate;
+            break;
+        }
+    }
+}
+
+$parsed_host = 'localhost';
+$parsed_port = 3306;
+$parsed_user = 'root';
+$parsed_pass = '';
+$parsed_name = 'chatbot_db';
+$parsed_ssl = '';
+
+if ($raw_db_uri !== '') {
+    $u = @parse_url($raw_db_uri);
+    if (is_array($u)) {
+        if (!empty($u['host'])) $parsed_host = $u['host'];
+        if (!empty($u['port'])) $parsed_port = (int) $u['port'];
+        if (isset($u['user'])) $parsed_user = rawurldecode($u['user']);
+        if (isset($u['pass'])) $parsed_pass = rawurldecode($u['pass']);
+        if (!empty($u['path'])) $parsed_name = ltrim($u['path'], '/');
+        if (!empty($u['query'])) {
+            parse_str($u['query'], $qparams);
+            if (!empty($qparams['ssl-mode']) && strtoupper($qparams['ssl-mode']) !== 'DISABLED') {
+                $parsed_ssl = 'true';
+            }
+        }
+    }
+}
+
+$final_host = ($raw_db_server !== '' && stripos($raw_db_server, 'mysql://') !== 0) ? $raw_db_server : $parsed_host;
+$final_port = (int) env_val('DB_PORT', (string) $parsed_port);
+$final_user = env_val('DB_USERNAME', $parsed_user);
+$final_pass = env_val('DB_PASSWORD', $parsed_pass);
+$final_name = env_val('DB_NAME', $parsed_name);
+
+if (!defined('DB_SERVER')) define('DB_SERVER', $final_host);
+if (!defined('DB_PORT')) define('DB_PORT', $final_port > 0 ? $final_port : 3306);
+if (!defined('DB_USERNAME')) define('DB_USERNAME', $final_user);
+if (!defined('DB_PASSWORD')) define('DB_PASSWORD', $final_pass);
+if (!defined('DB_NAME')) define('DB_NAME', $final_name);
 
 if (!defined('DB_SSL')) {
-    $default_ssl = (DB_SERVER !== 'localhost' && DB_SERVER !== '127.0.0.1') ? 'true' : 'false';
+    $default_ssl = ($parsed_ssl !== '')
+        ? $parsed_ssl
+        : ((DB_SERVER !== 'localhost' && DB_SERVER !== '127.0.0.1') ? 'true' : 'false');
     define('DB_SSL', env_val('DB_SSL', $default_ssl));
 }
 if (!defined('DB_SSL_CA')) define('DB_SSL_CA', env_val('DB_SSL_CA', ''));

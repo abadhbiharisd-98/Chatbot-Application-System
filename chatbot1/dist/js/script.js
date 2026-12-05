@@ -58,7 +58,9 @@ $(document).ready(function(){
 						$('[name="username"]').focus()
 					}else if(resp.status == 'error'){
 						var _frm = $('#login-frm')
-						_frm.prepend("<div class='alert alert-danger text-white err_msg'><i class='fa fa-exclamation-triangle'></i> "+(resp.msg || 'Database error')+"</div>")
+						var _errDiv = $("<div class='alert alert-danger text-white err_msg small'><i class='fa fa-exclamation-triangle'></i> <span></span> <div class='mt-2'><a href='"+_base_url_+"db_setup.php' class='btn btn-xs btn-light text-dark'>Open db_setup.php</a></div></div>")
+						_errDiv.find('span').text(resp.msg || 'Database error')
+						_frm.prepend(_errDiv)
 					}
 						end_loader()
 				}
